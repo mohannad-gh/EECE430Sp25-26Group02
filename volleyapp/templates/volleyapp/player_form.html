@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ action }} Player</title></head>
+<body>
+  <h1>{{ action }} Player</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label>Name: <input type="text" name="name" value="{{ player.name }}"></label><br><br>
+    <label>Date Joined: <input type="date" name="dateJoined" value="{{ player.dateJoined|date:'Y-m-d' }}"></label><br><br>
+    <label>Position:
+      <select name="position">
+        <option value="setter" {% if player.position == 'setter' %}selected{% endif %}>Setter</option>
+        <option value="libero" {% if player.position == 'libero' %}selected{% endif %}>Libero</option>
+        <option value="outside" {% if player.position == 'outside' %}selected{% endif %}>Outside Hitter</option>
+        <option value="opposite" {% if player.position == 'opposite' %}selected{% endif %}>Opposite Hitter</option>
+        <option value="middle" {% if player.position == 'middle' %}selected{% endif %}>Middle Blocker</option>
+      </select>
+    </label><br><br>
+    <label>Salary: <input type="number" name="salary" step="0.01" value="{{ player.salary }}"></label><br><br>
+    <label>Contact Person: <input type="text" name="contactPerson" value="{{ player.contactPerson }}"></label><br><br>
+    <button type="submit">{{ action }}</button>
+    <a href="/">Cancel</a>
+  </form>
+</body>
+</html>
